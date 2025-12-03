@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eatery Cafe & Restaurant Template</title>
+    <!-- Google Fonts: Montserrat (Headings) and Open Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #ce3232; /* The Red Button/Dot Color */
+            --text-dark: #292929;
+            --text-gray: #757575;
+            --bg-light: #ffffff;
+            --bg-off-white: #f9f9f9;
+            --footer-bg: #202020;
+        }
+
+        /* --- RESET & GLOBAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-gray);
+            line-height: 1.6;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1170px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #b02b2b;
+        }
+
+        .btn-default {
+            background-color: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .btn-default:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* --- NAVBAR (Restored & Styled like Photo) --- */
+        .navbar {
+            position: fixed; /* Fixed at top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #fff; /* White background */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Subtle shadow */
+            z-index: 1000;
+            padding: 20px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-color); /* The red dot */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #777;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 60px; /* Push down content so it's not hidden by fixed nav */
+        }
+
+        .hero-content h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            color: #fff;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            max-width: 800px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #fff;
+        }
+
+        .about-text {
+            flex: 1;
+            padding: 100px 60px;
+            min-width: 300px;
+        }
+
+        .about-text h6 {
+            font-size: 12px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            line-height: 28px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 100%;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- CHEFS SECTION --- */
+        #team {
+            background-color: var(--bg-off-white);
+        }
+
+        .section-title {
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .section-title h6 {
+            color: var(--primary-color);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: #fff;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .team-thumb {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-thumb img {
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .team-hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(206, 50, 50, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-hover {
+            opacity: 1;
+        }
+
+        .social-icon {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 18px;
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .team-info span {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        /* --- MENU SECTION --- */
+        #menu {
+            background-color: #fff;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: flex-start;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .menu-details {
+            flex: 1;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .menu-header h4 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .menu-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- CONTACT SECTION --- */
+        #contact {
+            background: #fff;
+            padding-bottom: 0;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .map-wrapper {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            background: #eee;
+        }
+        
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .contact-form-wrapper {
+            flex: 1;
+            padding: 80px 60px;
+            min-width: 300px;
+        }
+
+        .contact-form h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border: none;
+            border-bottom: 1px solid #eee;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-bottom-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--footer-bg);
+            color: #fff;
+            padding: 80px 0 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-item h4 {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-item p {
+            color: #999;
+            font-size: 13px;
+            line-height: 24px;
+            margin-bottom: 10px;
+        }
+
+        .footer-social-icons {
+            margin-top: 20px;
+        }
+
+        .footer-social-icons a {
+            color: #999;
+            margin-right: 15px;
+            font-size: 16px;
+        }
+
+        .footer-social-icons a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 40px; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified mobile nav */
+            .navbar { text-align: center; }
+            .nav-container { justify-content: center; }
+            .about-text, .contact-form-wrapper { padding: 60px 20px; }
+            .menu-container { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (Restored for Eatery. style) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Eatery<span>.</span></a>
+            <div class="nav-links">
+                <a href="#home">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#team">CHEF</a>
+                <a href="#menu">MENU</a>
+                <a href="#contact">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home">
+        <div class="container hero-content">
+            <h3>NEW RESTAURANT IN TOWN</h3>
+            <h1>Enjoy our special menus every Sunday and Friday</h1>
+            <a href="#contact" class="btn btn-primary">Reservation</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="about-text">
+            <h6>Read our story</h6>
+            <h2>We've been Making The Delicious Foods Since 1999</h2>
+            <p>Fusce hendrerit malesuada lacinia. Donec semper semper sem vitae malesuada. Proin scelerisque risus et ipsum semper molestie sed in nisi. Ut rhoncus congue lectus, rhoncus venenatis leo malesuada id.</p>
+            <p>Sed elementum vel felis sed scelerisque. In arcu diam, sollicitudin eu nibh ac, posuere tristique magna. You can use this template for your cafe or restaurant website. Please tell your friends about <strong>template</strong>mo. Thank you.</p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Funny Chef">
+        </div>
+    </section>
+
+    <!-- CHEF SECTION -->
+    <section id="team" class="section-padding">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Meet our chefs</h2>
+                <h6>They are nice & friendly</h6>
+            </div>
+
+            <div class="team-grid">
+                <!-- Chef 1 -->
+                <div class="team-card">
+                    <div class="team-thumb">
+                        <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chef Catherine">
+                        <div class="team-hover">
+                            <div class="social-icons">
+                                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h4>New Catherine</h4>
+                        <span>Kitchen Officer</span>
+                    </div>
+                </div>
+
+                <!-- Chef 2 -->
+                <div class="team-card">
+                    <div class="team-thumb">
+                        <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chef Lindsay">
+                        <div class="team-hover">
+                            <div class="social-icons">
+                                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h4>Lindsay Perlen</h4>
+                        <span>Owner & Manager</span>
+                    </div>
+                </div>
+
+                <!-- Chef 3 -->
+                <div class="team-card">
+                    <div class="team-thumb">
+                        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chef Isabella">
+                        <div class="team-hover">
+                            <div class="social-icons">
+                                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h4>Isabella Grace</h4>
+                        <span>Pizza Specialist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Our Menus</h2>
+                <h6>Tea Time & Dining</h6>
+            </div>
+
+            <div class="menu-container">
+                <!-- Menu Item 1 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Food" class="menu-image">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4>American Breakfast</h4>
+                            <span class="menu-price">$25.00</span>
+                        </div>
+                        <p>Tomato / Eggs / Sausage</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Food" class="menu-image">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4>Self-made Salad</h4>
+                            <span class="menu-price">$18.00</span>
+                        </div>
+                        <p>Green / Fruits / Healthy</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Food" class="menu-image">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4>Chinese Noodle</h4>
+                            <span class="menu-price">$34.00</span>
+                        </div>
+                        <p>Pepper / Chicken / Vegetables</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Food" class="menu-image">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4>Rice Soup</h4>
+                            <span class="menu-price">$28.00</span>
+                        </div>
+                        <p>Green / Chicken</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="contact-row">
+            <!-- Map Placeholder -->
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1197183.937923675!2d-1.94156150000002!3d52.838200499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604d49fbb5fe1%3A0xa8dc8f25378c805c!2sUnited%20Kingdom!5e0!3m2!1sen!2suk!4v1684940000000!5m2!1sen!2suk" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-wrapper">
+                <div class="contact-form">
+                    <h2>Contact Us</h2>
+                    <form>
+                        <div class="form-row">
+                            <input type="text" class="form-control" placeholder="Full name">
+                            <input type="email" class="form-control" placeholder="Email address">
+                        </div>
+                        <input type="text" class="form-control" placeholder="Subject">
+                        <textarea rows="5" class="form-control" placeholder="Tell about your project"></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1 -->
+                <div class="footer-item">
+                    <h4>Find us</h4>
+                    <p>123 nulla a cursus rhoncus,<br>augue sem viverra 10870<br>id ultricies sapien</p>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="footer-item">
+                    <h4>Reservation</h4>
+                    <p>090-080-0650 | 090-070-0430<br>info@company.com<br>LINE: eatery247</p>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="footer-item">
+                    <h4>Open Hours</h4>
+                    <p>Monday: Closed</p>
+                    <p>Tuesday to Friday<br>7:00 AM - 9:00 PM</p>
+                    <p>Saturday - Sunday<br>11:00 AM - 10:00 PM</p>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="footer-item">
+                    <div class="footer-social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>Copyright © 2018 Your Company Name<br>Design: TemplateMo</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
